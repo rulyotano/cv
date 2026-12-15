@@ -3,7 +3,7 @@
 #show: cv.with(
   name: "Raul Otaño Hurtado",
   tagline: "Software Engineer",
-  accent: rgb(255, 190, 158),
+  accent: rgb(223, 93, 0),
   lang: "en",
 )
 

@@ -22,10 +22,10 @@ all:
 pdf:
 	@test -n "$(TEMPLATE)" || { echo "Usage: make pdf TEMPLATE=<name without .typ>"; exit 1; }
 	mkdir -p out
-	COPYFILE_DISABLE=1 tar -cf - lib fonts templates | \
+	COPYFILE_DISABLE=1 tar -cf - lib templates | \
 		docker run --rm -i -e SECRETS --entrypoint sh ghcr.io/typst/typst:$(TYPST_VERSION) -c ' \
 			mkdir /tmp/cv && cd /tmp/cv && tar -xf - && \
-			typst compile --root . --font-path fonts --ignore-system-fonts \
+			typst compile --root . --ignore-system-fonts \
 				--input secrets="$$SECRETS" "templates/$(TEMPLATE).typ" - \
 		' > "out/$(TEMPLATE).tmp" && mv "out/$(TEMPLATE).tmp" "out/$(TEMPLATE).pdf"
 

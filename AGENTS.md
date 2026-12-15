@@ -10,7 +10,6 @@ CVs written in [Typst](https://typst.app/docs) and compiled to PDF. The source i
 |---|---|
 | `templates/<Name>.<lang>.typ` | One CV per file: content only |
 | `lib/cv.typ` | Shared layout: `cv`, `contact`, `event`, `secret` |
-| `fonts/` | New Computer Modern Sans, not bundled with Typst |
 | `Makefile` | The only build path, used locally and in CI. Pins the Typst version |
 | `.github/workflows/create-pdf.yml` | Manual workflow: builds one CV and pushes it to `cv-private` |
 | `out/` | Generated PDFs, git-ignored |
@@ -38,8 +37,9 @@ The `Makefile` streams the sources to the container instead of mounting the repo
 #show: cv.with(
   name: "Jane Doe",
   tagline: "Software Engineer",
-  accent: rgb(252, 173, 98),
+  accent: rgb(223, 93, 0), // titles and dates; links use a darker shade
   lang: "en", // controls hyphenation and quotes
+  font-size: 12pt, // optional, 12pt by default
 )
 
 #contact(
@@ -70,7 +70,7 @@ The `Makefile` streams the sources to the container instead of mounting the repo
 - **Report suspected factual errors instead of guessing the fix**, such as an odd date. When asked to improve wording, keep the meaning.
 - **Write each CV in its own language**, given by the filename suffix and `lang`.
 - **Keep layout in `lib/cv.typ`** and content in `templates/`. A layout change affects every CV, so rebuild and check all of them.
-- **Do not add Typst packages or fonts** without a clear need. Builds use only `fonts/` and Typst's embedded fonts.
+- **Do not add Typst packages or fonts** without a clear need. The CVs use Typst's default font, Libertinus Serif, which is embedded in the compiler.
 
 ## Common tasks
 
