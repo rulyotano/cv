@@ -1,15 +1,32 @@
-// CV layout with a colored header and a sidebar, built on the neat-cv package:
-// https://typst.app/universe/package/neat-cv
+// Shared CV layout, with a colored header and a sidebar. Every template in
+// /templates imports this file, so a change here affects all CVs. Personal
+// content belongs in the templates, not here.
 //
-// It offers the same `event` and `secret` as lib/cv.typ, so the text of a CV can
-// move between both layouts. Needs the fonts in /fonts.
+// Built on the neat-cv package: https://typst.app/universe/package/neat-cv
+// Needs the fonts in /fonts.
 
 #import "@preview/neat-cv:1.3.0" as neat
 #import "@preview/neat-cv:1.3.0": contact-info, item-pills, item-with-level, social-links
-#import "cv.typ": secret
 
 #let date-width = 5.2em
 #let date-gap = 0.8em
+
+// Returns a private value (email, phone...) that must not be committed.
+//
+// Values come from `--input secrets="key1=value1;key2=value2"`.
+// - No `secrets` input at all (e.g. an editor preview): shows `<key>`.
+// - `secrets` given but the key is missing or empty: the build fails, so a CV
+//   without contact details is never published by accident.
+#let secret(key) = {
+  if "secrets" not in sys.inputs { return "<" + key + ">" }
+  for entry in sys.inputs.secrets.split(";") {
+    let separator = entry.position("=")
+    if separator == none { continue }
+    let value = entry.slice(separator + 1).trim()
+    if entry.slice(0, separator).trim() == key and value != "" { return value }
+  }
+  panic("secret '" + key + "' is missing or empty in the `secrets` input")
+}
 
 // Document setup. Use it once, at the top of a template:
 //   #show: cv.with(firstname: "...", lastname: "...", sidebar: [...], ...)

@@ -2,13 +2,13 @@
 
 This is a repository I've created to generate my CV's in a more decent way than just using .docs files.
 
-I use [Typst](https://typst.app) to create it. The design comes from a Latex template by [Jan Küster](https://github.com/jankapunkt/latexcv), which I used before migrating to Typst.
+I use [Typst](https://typst.app) to create it. The design is based on the [neat-cv](https://typst.app/universe/package/neat-cv) template. Before that I used Latex, with a template from [Jan Küster](https://github.com/jankapunkt/latexcv).
 
 Also, I need to give some credits to [Ale Dominguez](https://github.com/adborroto) who inspired and also guided me. He wrote [this interesting Medium article](https://medium.com/geekculture/keep-your-cv-updated-like-a-developer-using-github-actions-latex-ab9820484147).
 
 ## How this works
 
-1. Each CV is a Typst document in the `/templates` directory. It only has content. The design is in `/lib`, and there are two to choose from: `cv.typ` (simple, one column) and `neat.typ` (with a sidebar, based on [neat-cv](https://typst.app/universe/package/neat-cv)).
+1. Each CV is a Typst document in the `/templates` directory. It only has content. The shared design is in `lib/neat.typ`.
 2. To build in local you only need `make` and docker. There is no image to build, it uses the official Typst one (`ghcr.io/typst/typst`):
    - `make all` builds every CV.
    - `make pdf TEMPLATE=Raul-Otano.en` builds one. `make compile` and `make compile-rachel-es` are shortcuts.
