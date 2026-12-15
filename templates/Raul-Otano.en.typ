@@ -17,11 +17,9 @@
 
 = Summary
 
-I'm a passionate software engineer who likes clean code, good practices, and SOLID principles. I love coding, algorithms, data structures, and learning about technology.
+Background in Computer Science. I work on solving product problems and requirements, trying to find the best suitable solutions, from the design to monitoring and continuous improvement. Experienced with Distributed Systems and Microservices, knowing how to scale apps from 0 to millions of users.
 
-I like system design topics and would love to help to create scalable and efficient solutions. I'm also enthusiastic about contributing to open-source projects, enhancing libraries, and assisting other developers.
-
-I would like to collaborate and create outstanding software with you!
+As I grow professionally, I also like helping others to grow. I'm always willing to help my folks and offer help even if not requested. I have a great sense of ownership, that's why I'm always trying to improve our solutions, even if it is out of the scope of the task.
 
 = Experience
 
