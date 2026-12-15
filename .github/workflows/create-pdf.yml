@@ -10,21 +10,16 @@ on:
           - Rachel-bolufe.es
 
 jobs:
-  build-push-image:
-    name: Build and push image
+  create-pdf:
+    name: Create and push pdf
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
       - name: Build Pdf
-        run: |
-          docker container create -e SECRETS="${{ secrets.SECRETS }}" -it --name cv rulyotano/latex-builder:6539225451 './${{ inputs.template-name }}.tex'
-          docker cp ./templates/${{ inputs.template-name }}.tex cv:/var/build/${{ inputs.template-name }}.tex
-          docker container start -a cv
-          mkdir out
-          docker cp cv:/var/build/${{ inputs.template-name }}.pdf ./out/
-          docker container rm cv
+        env:
+          SECRETS: ${{ secrets.SECRETS }}
+          TEMPLATE: ${{ inputs.template-name }}
+        run: make pdf TEMPLATE="$TEMPLATE"
       - name: Push to private repo
         uses: cpina/github-action-push-to-another-repository@master
         env:
