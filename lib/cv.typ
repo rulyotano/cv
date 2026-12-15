@@ -1,13 +1,8 @@
 // Shared CV layout. Every template in /templates imports this file, so a change
 // here affects all CVs. Personal content belongs in the templates, not here.
 
-#let link-color = rgb(125, 62, 3)
 #let muted-color = rgb(110, 110, 110)
 #let rule-color = rgb(225, 225, 225)
-
-#let sans = "New Computer Modern Sans"
-#let sans-small = "New Computer Modern Sans 08" // optical size for small text
-#let serif = "New Computer Modern" // embedded in Typst, has real small caps
 
 // Set by `cv`, read by `event`.
 #let accent-color = state("cv-accent", black)
@@ -33,7 +28,15 @@
 
 // Document setup. Use it once, at the top of a template:
 //   #show: cv.with(name: "...", tagline: "...", accent: rgb(...), lang: "en")
-#let cv(name: "", tagline: "", accent: black, lang: "en", body) = {
+// `font-size` is the body size; every other size except the name scales with it.
+#let cv(
+  name: "",
+  tagline: "",
+  accent: black,
+  lang: "en",
+  font-size: 12pt,
+  body,
+) = {
   set document(title: name + " - Resume", author: name)
   set page(
     paper: "a4",
@@ -43,16 +46,17 @@
   )
   // Fixed edges make every line exactly 1em tall, so the spacing below is
   // predictable regardless of accents and descenders.
-  set text(font: sans, size: 10pt, lang: lang, top-edge: 0.8em, bottom-edge: -0.2em)
-  set par(justify: true, leading: 1.95pt, spacing: 13.95pt)
+  set text(size: font-size, lang: lang, top-edge: 0.8em, bottom-edge: -0.2em)
+  set par(justify: true, leading: 0.2em, spacing: 14pt)
 
-  show link: set text(fill: link-color)
+  // Darker than the accent, so links stay readable when the accent is light.
+  show link: set text(fill: accent.darken(40%))
   show heading.where(level: 1): it => {
     block(
       width: 100%,
       above: 24pt,
       sticky: true,
-      align(center, text(size: 12pt, weight: "bold", fill: accent, it.body)),
+      align(center, text(size: 1.2 * font-size, weight: "bold", fill: accent, it.body)),
     )
     v(11pt, weak: true) // overrides the larger `above` of a following event
   }
@@ -60,14 +64,14 @@
   accent-color.update(accent)
 
   align(center, {
-    block(below: 0pt, text(font: serif, size: 29.8pt, {
+    block(below: 0pt, text(size: 29.8pt, {
       smallcaps(name)
       h(0.3em)
       box(baseline: 1mm, rect(width: 1mm, height: 9mm, fill: accent))
       h(0.3em)
       smallcaps[Resume]
     }))
-    block(above: 0pt, text(size: 9pt, tagline))
+    block(above: 0pt, text(size: 0.95 * font-size, tagline))
   })
 
   body
@@ -76,8 +80,7 @@
 // Contact block under the title. Each row is a (left, right) pair:
 //   #contact(([*Status:* ...], [Madrid, Spain]), ([*Fields:* ...], secret("email")))
 #let contact(..rows) = {
-  set text(font: sans-small, size: 8pt)
-  show strong: set text(font: sans) // the small optical size has no bold
+  set text(size: 0.87em)
   block(above: 17pt, below: 6.5pt, grid(
     columns: (1fr, auto),
     column-gutter: 1em,
@@ -111,9 +114,8 @@
     divider
   })
 
-  // The font has wide margins around the dot, so it is pulled to the left. The
-  // fixed width keeps justification from stretching the gap after it.
-  let bullet = box(width: 6pt, move(dx: -1.8pt)[·])
+  // The fixed width keeps justification from stretching the gap after the dot.
+  let bullet = box(width: 6pt)[·]
   show list: it => for item in it.children {
     block(spacing: 4.95pt, width: 100%, bullet + item.body)
   }

@@ -3,7 +3,7 @@
 #show: cv.with(
   name: "Raul Otaño Hurtado",
   tagline: "Software Engineer",
-  accent: rgb(252, 173, 98),
+  accent: rgb(255, 190, 158),
   lang: "en",
 )
 
@@ -118,8 +118,6 @@ I would like to collaborate and create outstanding software with you!
   - Microservices Architecture and Implementation on .NET 5 Course (#link("https://ude.my/UC-1a9390d9-ffee-4789-9c27-6bdbb35fa1f5")[Udemy])
   - Problem Solving (Intermediate) Certificate (#link("https://www.hackerrank.com/certificates/5b4c0d75cbc9")[HackerRank])
 ]
-
-#pagebreak()
 
 = Articles
 

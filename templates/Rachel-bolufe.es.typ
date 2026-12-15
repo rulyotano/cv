@@ -96,8 +96,6 @@ Soy una profesora e investigadora apasionada por la biología y la antropología
   - Diagnóstico molecular y seguimiento nutricional en niños con Distrofia muscular de Duchenne.
 ]
 
-#pagebreak()
-
 = Educación
 
 #event(
