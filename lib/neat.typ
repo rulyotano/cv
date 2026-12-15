@@ -101,7 +101,8 @@
       set par(justify: false)
       text(weight: "semibold", title)
       if org != none {
-        linebreak()
+        // Entries without a date (articles, projects) are compact: one line.
+        if date == none { h(0.6em) } else { linebreak() }
         text(size: 0.9em, smallcaps(org))
       }
     },

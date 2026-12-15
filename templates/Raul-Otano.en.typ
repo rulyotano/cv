@@ -130,6 +130,7 @@
   title: [Licenses and Certifications],
   org: [Udemy, Linkedin, HackerRank],
 )[
+  - Fundamentals of Network Engineering (#link("https://www.udemy.com/certificate/UC-d7e08200-8d5d-4231-9e97-16a3da161c6c/")[Udemy])
   - Fundamentals of Database Engineering (#link("https://www.udemy.com/certificate/UC-52c19127-263f-4063-b875-480e31e7462a/")[Udemy])
   - Go: The Complete Developer's Guide (Golang) (#link("https://www.udemy.com/certificate/UC-baced54d-fd43-43c6-b17d-ac9127bf4633/")[Udemy])
   - Kubernetes Mastery: Hands-On Lessons From A Docker Captain (#link("https://www.udemy.com/certificate/UC-c02a2ae9-03d2-40ec-94f3-4a1ff77cf973/")[Udemy])
@@ -141,6 +142,13 @@
 ]
 
 = Articles
+
+#event(
+  title: [Reliable Microservice Communication: Patterns That Keep Distributed Systems Sane],
+  org: [#link("https://blog.rulyotano.com/articles/reliable-microservices-communication/")[link]],
+)[
+  - Patterns to make communication between services reliable, like idempotency, dead letter queues, circuit breakers, and the Outbox pattern, combined in a payment processing example.
+]
 
 #event(
   title: [Building a Distributed Sequence Generator with ZooKeeper and C\#],
@@ -177,7 +185,16 @@
   - Describe an algorithm to get Bezier curves from a set of points. This curve will pass through all the points and will have a smooth factor. In the case of the article, this is implemented in WPF, but also I've updated the article with some implementations made in JavaScript, which can be used in Web or Mobile apps based on JavaScript.
 ]
 
+#colbreak()
+
 = Open Source
+
+#event(
+  title: [Testing Envs],
+  org: [#link("https://github.com/rulyotano/testing-envs")[rulyotano/testing-envs]],
+)[
+  - A platform to create testing environments on demand, currently in progress. Developers pick the services and branches they need, and each environment is deployed to Kubernetes with its own URL, databases, and queues, and deleted when it expires. Built with Go, Vue, Docker, and Argo CD.
+]
 
 #event(
   title: [Tree Extended],
