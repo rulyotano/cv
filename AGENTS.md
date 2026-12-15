@@ -9,7 +9,9 @@ CVs written in [Typst](https://typst.app/docs) and compiled to PDF. The source i
 | Path | Purpose |
 |---|---|
 | `templates/<Name>.<lang>.typ` | One CV per file: content only |
-| `lib/cv.typ` | Shared layout: `cv`, `contact`, `event`, `secret` |
+| `lib/cv.typ` | Simple single-column layout: `cv`, `contact`, `event`, `secret`. Used by Rachel's CV |
+| `lib/neat.typ` | Sidebar layout built on the [neat-cv](https://typst.app/universe/package/neat-cv) package: `cv`, `event`, `secret` and sidebar helpers. Used by Raul's CV |
+| `fonts/` | Fira Sans, Noto Sans and Font Awesome, needed by `lib/neat.typ` |
 | `Makefile` | The only build path, used locally and in CI. Pins the Typst version |
 | `.github/workflows/create-pdf.yml` | Manual workflow: builds one CV and pushes it to `cv-private` |
 | `out/` | Generated PDFs, git-ignored |
@@ -30,6 +32,8 @@ Local builds use fake contact details. There are no tests: a change is verified 
 The `Makefile` streams the sources to the container instead of mounting the repository. Keep it that way: bind mounts served stale files on macOS, so recent edits were missing from the PDF.
 
 ## Writing CV content
+
+With the simple layout:
 
 ```typ
 #import "../lib/cv.typ": contact, cv, event, secret
@@ -59,6 +63,42 @@ The `Makefile` streams the sources to the container instead of mounting the repo
 ]
 ```
 
+With the sidebar layout, `#event` and the sections are the same, but the header is different:
+
+```typ
+#import "../lib/neat.typ": contact-info, cv, event, item-pills, item-with-level, secret, social-links
+
+#show: cv.with(
+  firstname: "Jane",
+  lastname: "Doe",
+  position: "Software Engineer",
+  email: secret("emailjane"),
+  phone: secret("phonejane"),
+  address: "Madrid, Spain",
+  links: (("github", "Github", "https://github.com/jane"),), // (Font Awesome icon, label, url)
+  accent: rgb(223, 93, 0),
+  lang: "en",
+  sidebar: [
+    = About me
+
+    Short summary.
+
+    = Contact
+
+    #contact-info()
+
+    = Languages
+
+    #item-with-level("English", 5, subtitle: "Native") // level from 0 to 5
+
+    = Social
+
+    #social-links()
+  ],
+)
+```
+
+- The sidebar must fit on the first page. If it grows, check that nothing moved to page 2.
 - Typst is not LaTeX: bold is `*text*`, links are `#link("url")[text]`, a new page is `#pagebreak()`.
 - Escape `#`, `$`, `@`, `*`, `_`, `<` and `\` with a backslash when they are literal text, e.g. `C\#`.
 - Sections are level 1 headings (`= Title`). Event bodies are a flat bullet list.
@@ -69,8 +109,8 @@ The `Makefile` streams the sources to the container instead of mounting the repo
 - **Never invent facts.** Do not add or change employers, dates, titles, metrics, skills or certificates unless the CV owner supplied them. Ask when something is missing.
 - **Report suspected factual errors instead of guessing the fix**, such as an odd date. When asked to improve wording, keep the meaning.
 - **Write each CV in its own language**, given by the filename suffix and `lang`.
-- **Keep layout in `lib/cv.typ`** and content in `templates/`. A layout change affects every CV, so rebuild and check all of them.
-- **Do not add Typst packages or fonts** without a clear need. The CVs use Typst's default font, Libertinus Serif, which is embedded in the compiler.
+- **Keep layout in `lib/`** and content in `templates/`. A layout change affects every CV that uses it, and `lib/neat.typ` takes `secret` from `lib/cv.typ`, so rebuild and check all of them.
+- **Do not add Typst packages or fonts** without a clear need. System fonts are ignored, so a font must be in `fonts/` (with its license) or embedded in Typst, like Libertinus Serif, which `lib/cv.typ` uses. Packages are downloaded during the build, always at an exact version.
 
 ## Common tasks
 

@@ -1,25 +1,48 @@
-#import "../lib/cv.typ": contact, cv, event, secret
+#import "../lib/neat.typ": contact-info, cv, event, item-pills, item-with-level, secret, social-links
 
 #show: cv.with(
-  name: "Raul Otaño Hurtado",
-  tagline: "Software Engineer",
+  firstname: "Raul",
+  lastname: "Otaño Hurtado",
+  position: "Software Engineer",
+  email: secret("emailraul"),
+  phone: secret("phoneraul"),
+  address: "Madrid, Spain",
+  links: (
+    ("globe", "rulyotano.com", "https://rulyotano.com"),
+    ("github", "Github", "https://github.com/rulyotano"),
+    ("linkedin", "Linkedin", "https://www.linkedin.com/in/raulotanohurtado"),
+    ("stack-overflow", "Stackoverflow", "https://stackoverflow.com/users/1655482"),
+    ("hackerrank", "Hackerrank", "https://www.hackerrank.com/rulyotano"),
+    ("medium", "Medium", "https://medium.com/@rulyotano"),
+  ),
   accent: rgb(223, 93, 0),
   lang: "en",
+  sidebar: [
+    = About me
+
+    Background in Computer Science. I work on solving product problems and requirements, trying to find the most suitable solutions, from design to monitoring and continuous improvement. Experienced with Distributed Systems and Microservices, knowing how to scale apps from 0 to millions of users.
+
+    As I grow professionally, I also like helping others to grow. I'm always willing to help my teammates and offer help even if not requested. I have a great sense of ownership, that's why I'm always trying to improve our solutions, even if it is out of the scope of the task.
+
+    = Contact
+
+    #contact-info()
+
+    = Languages
+
+    #item-with-level("Spanish", 5, subtitle: "Native")
+    #item-with-level("English", 4, subtitle: "Professional")
+    #item-with-level("Portuguese", 4, subtitle: "Professional")
+
+    = Activities
+
+    #item-pills(("Swimming", "Running", "Open Source", "Fitness", "Babysitting"))
+
+    = Social
+
+    #social-links()
+  ],
 )
-
-#contact(
-  ([*Status:* B.Sc. Computer Science], [Madrid, Spain]),
-  ([*Fields:* Software Engineering], [#link("https://rulyotano.com")[rulyotano.com]]),
-  ([*Languages:* English (Professional), Spanish (Native), Portuguese (Professional)], [#secret("emailraul")]),
-  ([*Activities:* Swimming, Running, Open Source, Fitness, Babysitting], [#secret("phoneraul")]),
-  ([*Social:* #link("https://github.com/rulyotano")[Github], #link("https://www.linkedin.com/in/raulotanohurtado")[Linkedin], #link("https://stackoverflow.com/users/1655482")[Stackoverflow], #link("https://www.hackerrank.com/rulyotano")[Hackerrank], #link("https://medium.com/@rulyotano")[Medium]], []),
-)
-
-= Summary
-
-Background in Computer Science. I work on solving product problems and requirements, trying to find the most suitable solutions, from design to monitoring and continuous improvement. Experienced with Distributed Systems and Microservices, knowing how to scale apps from 0 to millions of users.
-
-As I grow professionally, I also like helping others to grow. I'm always willing to help my teammates and offer help even if not requested. I have a great sense of ownership, that's why I'm always trying to improve our solutions, even if it is out of the scope of the task.
 
 = Experience
 
@@ -153,8 +176,6 @@ As I grow professionally, I also like helping others to grow. I'm always willing
 )[
   - Describe an algorithm to get Bezier curves from a set of points. This curve will pass through all the points and will have a smooth factor. In the case of the article, this is implemented in WPF, but also I've updated the article with some implementations made in JavaScript, which can be used in Web or Mobile apps based on JavaScript.
 ]
-
-#pagebreak()
 
 = Open Source
 
