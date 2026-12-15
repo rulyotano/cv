@@ -9,8 +9,8 @@ CVs written in [Typst](https://typst.app/docs) and compiled to PDF. The source i
 | Path | Purpose |
 |---|---|
 | `templates/<Name>.<lang>.typ` | One CV per file: content only |
-| `lib/cv.typ` | Simple single-column layout: `cv`, `contact`, `event`, `secret`. Used by Rachel's CV |
-| `lib/neat.typ` | Sidebar layout built on the [neat-cv](https://typst.app/universe/package/neat-cv) package: `cv`, `event`, `secret` and sidebar helpers. Used by Raul's CV |
+| `lib/cv.typ` | Simple single-column layout: `cv`, `contact`, `event`, `secret`. Not used by any CV now |
+| `lib/neat.typ` | Sidebar layout built on the [neat-cv](https://typst.app/universe/package/neat-cv) package: `cv`, `event`, `secret` and sidebar helpers. Used by both CVs |
 | `fonts/` | Fira Sans, Noto Sans and Font Awesome, needed by `lib/neat.typ` |
 | `Makefile` | The only build path, used locally and in CI. Pins the Typst version |
 | `.github/workflows/create-pdf.yml` | Manual workflow: builds one CV and pushes it to `cv-private` |
@@ -98,6 +98,7 @@ With the sidebar layout, `#event` and the sections are the same, but the header 
 )
 ```
 
+- `#pagebreak()` does not work in this layout; use `#colbreak()`.
 - The sidebar must fit on the first page. If it grows, check that nothing moved to page 2.
 - Typst is not LaTeX: bold is `*text*`, links are `#link("url")[text]`, a new page is `#pagebreak()`.
 - Escape `#`, `$`, `@`, `*`, `_`, `<` and `\` with a backslash when they are literal text, e.g. `C\#`.

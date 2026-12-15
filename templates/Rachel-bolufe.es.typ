@@ -1,23 +1,47 @@
-#import "../lib/cv.typ": contact, cv, event, secret
+#import "../lib/neat.typ": contact-info, cv, event, item-pills, item-with-level, secret, social-links
 
 #show: cv.with(
-  name: "Rachel Bolufé Torres",
-  tagline: "Profesora e Investigadora",
+  firstname: "Rachel",
+  lastname: "Bolufé Torres",
+  position: "Profesora e Investigadora",
+  email: secret("emailrachel"),
+  phone: secret("phonerachel"),
+  address: "Madrid, España",
+  links: (
+    ("linkedin", "Linkedin", "https://www.linkedin.com/in/rachel-boluf%C3%A9-torres-5b6611a7/"),
+  ),
   accent: rgb(77, 111, 196),
   lang: "es",
+  sidebar: [
+    = Sobre mí
+
+    Soy una profesora e investigadora apasionada por la biología y la antropología física. Me gusta la investigación, el aprendizaje y la enseñanza.
+
+    = Contacto
+
+    #contact-info()
+
+    = Titulación
+
+    *MSc.:* Antropología Física y Evolución Humanas
+
+    *Lic.:* Biología
+
+    = Idiomas
+
+    #item-with-level("Español", 5, subtitle: "Nativo")
+    #item-with-level("Portugués", 4, subtitle: "Profesional")
+    #item-with-level("Inglés", 2, subtitle: "Básico")
+
+    = Campos
+
+    #item-pills(("Investigación", "Profesorado"))
+
+    = Social
+
+    #social-links()
+  ],
 )
-
-#contact(
-  ([*MSc.:* Antropología Física y Evolución Humanas], [Madrid, España]),
-  ([*Lic.:* Biología], [#secret("phonerachel")]),
-  ([*Idiomas:* Español (Nativo), Portugués (Profesional), Inglés (Básico)], [#secret("emailrachel")]),
-  ([*Campos:* Investigación, Profesorado], []),
-  ([*Social:* #link("https://www.linkedin.com/in/rachel-boluf%C3%A9-torres-5b6611a7/")[Linkedin]], []),
-)
-
-= Resumen
-
-Soy una profesora e investigadora apasionada por la biología y la antropología física. Me gusta la investigación, el aprendizaje y la enseñanza.
 
 = Experiencia
 
@@ -113,8 +137,6 @@ Soy una profesora e investigadora apasionada por la biología y la antropología
 )[
   - En la Licenciatura en Biología de la Universidad de la Habana se ofrece formación sobre campos generales de ciencias biológicas, incluyendo: genética, microbiología, botánica, zoología, ecología, bioquímica, fisiología, biología celular y molecular.
 ]
-
-#pagebreak()
 
 = Materiales Especializados en Educación
 
